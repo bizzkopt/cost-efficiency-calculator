@@ -1,0 +1,130 @@
+``html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cost Efficiency Calculator</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111827;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .calculator {
+      background: #1f2937;
+      padding: 24px;
+      border-radius: 12px;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #22c55e;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #16a34a;
+    }
+
+    .result {
+      margin-top: 18px;
+      padding: 12px;
+      background: #374151;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 18px;
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #d1d5db;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <h1>Cost Efficiency Calculator</h1>
+
+    <label for="cost">Tower Cost</label>
+    <input type="number" id="cost" />
+
+    <label for="dps">Tower DPS</label>
+    <input type="number" id="dps" />
+
+    <button onclick="calculateCE()">Calculate CE</button>
+
+    <div class="result" id="result">
+      CE will appear here
+    </div>
+
+    <div class="hint">
+      Formula: Cost ÷ DPS = Cost Efficiency
+    </div>
+  </div>
+
+  <script>
+    function calculateCE() {
+      const cost = parseFloat(document.getElementById("cost").value);
+      const dps = parseFloat(document.getElementById("dps").value);
+      const result = document.getElementById("result");
+
+      if (isNaN(cost) || isNaN(dps)) {
+        result.textContent = "Please enter both cost and DPS.";
+        return;
+      }
+
+      if (dps <= 0) {
+        result.textContent = "DPS must be greater than 0.";
+        return;
+      }
+
+      const ce = cost / dps;
+
+      result.textContent = "Cost Efficiency: " + ce.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>
+``
